@@ -1,0 +1,49 @@
+@model List<HospitalProject.Models.DoctorViewModel>
+
+<h1>Book Appointment</h1>
+
+<div class="mb-3">
+    <label for="specializationFilter" class="form-label">Filter by Specialization:</label>
+    <select id="specializationFilter" class="form-select">
+        <option value="">-- All Specializations --</option>
+        <option value="Cardiology">Cardiology</option>
+        <option value="Pediatrics">Pediatrics</option>
+        <option value="Surgery">Surgery</option>
+    </select>
+</div>
+
+<div class="row" id="doctorsContainer">
+    @foreach (var doctor in Model)
+    {
+        <div class="col-md-4 mb-4 doctor-card" data-specialization="@doctor.Specialization">
+            <div class="card">
+                <img class="card-img" src="~/images/doctors/@doctor.ImageUrl" style="width: 100%; height: auto;" alt="@doctor.Name">
+                <div class="card-body">
+                    <h5 class="card-title">@doctor.Name</h5>
+                    <p class="card-text">Specialization: @doctor.Specialization</p>
+                    <a href="@Url.Action("CompleteAppointment", "Appointment", new { doctorId = doctor.Id })" class="btn btn-primary">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const filter = document.getElementById("specializationFilter");
+        const doctorCards = document.querySelectorAll(".doctor-card");
+
+        filter.addEventListener("change", function () {
+            const selected = this.value;
+            doctorCards.forEach(card => {
+                if (!selected || card.dataset.specialization === selected) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    });
+</script>
+}

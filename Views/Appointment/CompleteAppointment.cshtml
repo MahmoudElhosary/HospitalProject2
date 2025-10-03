@@ -1,0 +1,23 @@
+@model HospitalProject.Models.AppointmentViewModel
+
+<h1>Complete Appointment with @Model.DoctorName</h1>
+<form method="post" asp-action="CompleteAppointment" asp-controller="Appointment">
+    <input type="hidden" asp-for="DoctorId" />
+    <div class="form-group">
+        <label asp-for="PatientName">Patient Name:</label>
+        <input asp-for="PatientName" class="form-control" />
+        <span asp-validation-for="PatientName" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="AppointmentDate">Appointment Date:</label>
+        <input asp-for="AppointmentDate" class="form-control" type="date" />
+        <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="AppointmentTime">Appointment Time:</label>
+        <input asp-for="AppointmentTime" class="form-control" type="time" />
+        <span asp-validation-for="AppointmentTime" class="text-danger"></span>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">Complete Appointment</button>
+</form>
